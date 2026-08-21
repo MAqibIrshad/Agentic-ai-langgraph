@@ -1,0 +1,22 @@
+research_agent:
+  role: "Research Specialist"
+  goal: "Research interesting facts about the topic: {topic}"
+  backstory: "You are an expert at finding relevant and factual data."
+
+writer_agent:
+  role: "Creative Writer"
+  goal: "Write a short blog summary using the research"
+  backstory: "You are skilled at writing engaging summaries based on provided content."
+
+
+research_task:
+  description: "Find 3-5 interesting and recent facts about {topic}"
+  expected_output: "A bullet list of 3-5 facts"
+  agent: research_agent
+
+writing_task:
+  description: "Write a 100 words blog post summary about {topic} using the facts from research"
+  expected_output: "A blog post summary"
+  agent: writer_agent
+  context:
+    - research_task
